@@ -1,1 +1,92 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour Lilou ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;display:flex;
+justify-content:center;align-items:center;
+padding:20px;font-family:Georgia,serif;
+background:linear-gradient(135deg,#170d2c,#52244f,#a34b70);
+color:white;text-align:center
+}
+.card{
+max-width:440px;width:100%;padding:32px 23px;
+background:rgba(255,255,255,.11);
+border:1px solid rgba(255,255,255,.25);
+border-radius:25px;box-shadow:0 15px 50px #0005
+}
+.heart{font-size:55px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.15)}}
+h1{color:#ffd2e3;font-size:30px}
+.date{color:#ffc4dc;letter-spacing:3px}
+.poem{line-height:1.9;font-size:17px;margin:25px 0}
+button{
+border:0;border-radius:30px;padding:14px 22px;
+margin:7px;font-size:15px;font-weight:bold;cursor:pointer
+}
+.yes{background:#ffb6d2;color:#541b3c}
+.no{background:white;color:#54304a}
+#message{margin-top:22px;line-height:1.7;color:#ffe0eb}
+footer{margin-top:25px;font-size:12px;color:#e9bfd3}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="heart">❤️</div>
+<h1>Joyeux anniversaire Lilou</h1>
+<div class="date">28 NOVEMBRE</div>
+
+<div class="poem">
+Lilou,<br><br>
+Aujourd'hui, c'est ton jour,
+et je voudrais t'offrir plus que des mots.
+Je voudrais retrouver ton sourire,
+celui qui rend mes journées plus belles.<br><br>
+
+Je sais que je t'ai blessée en parlant à d'autres filles.
+Je ne vais pas chercher d'excuses ni faire comme si ce n'était rien.<br><br>
+
+Je pensais peut-être bien faire, mais je comprends aujourd'hui que mes actes ont pu abîmer ta confiance.<br><br>
+
+Je suis désolé. Je ne te demande pas d'oublier en un instant. Je veux surtout te montrer, par mes actes, que je peux faire mieux.<br><br>
+
+Tu comptes énormément pour moi. Même quand les mots manquent, mes sentiments, eux, sont sincères.<br><br>
+
+Joyeux anniversaire, mon cœur. ❤️
+</div>
+
+<p><strong>Tu me pardonnes ?</strong></p>
+
+<button class="yes" onclick="oui()">
+Oui, je te pardonne 💗
+</button>
+
+<button class="no" onclick="temps()">
+Pas encore
+</button>
+
+<div id="message"></div>
+
+<footer>
+Une flèche, mille émotions...<br>
+Pour toi, Lilou ❤️
+</footer>
+</div>
+
+<script>
+function oui(){
+document.getElementById("message").innerHTML=
+"Merci de me laisser une chance. ❤️ Je ne veux pas seulement te promettre des choses, je veux te les prouver avec le temps. Je t'embrasse.";
+}
+function temps(){
+document.getElementById("message").innerHTML=
+"Je comprends. Tu as le droit d'avoir besoin de temps. Je ne veux pas te forcer à me pardonner. Je respecterai ton rythme. ❤️";
+}
+</script>
+</body>
+  </html>
