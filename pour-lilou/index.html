@@ -1,81 +1,278 @@
-
+    
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pour Lilou ❤️</title>
+<title>Pour Lilou 🌸</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
-margin:0;min-height:100vh;padding:20px;
-display:flex;justify-content:center;align-items:center;
-font-family:Georgia,serif;
-background:linear-gradient(135deg,#170d2c,#52244f,#a34b70);
-color:white;text-align:center
+  margin:0;
+  min-height:100vh;
+  font-family:Georgia,serif;
+  color:#fff1f4;
+  text-align:center;
+  background:radial-gradient(ellipse at center,#54202f,#210d19 75%);
+  overflow-x:hidden;
 }
+
+#intro{
+  position:fixed;
+  inset:0;
+  z-index:10;
+  background:radial-gradient(ellipse,#572333,#160912);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  transition:opacity 1.8s ease;
+}
+
+#petalCanvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+
+.introText{
+  position:relative;
+  z-index:2;
+  font-size:clamp(48px,13vw,100px);
+  color:#ffd2df;
+  text-shadow:0 0 25px #ff8eae,0 0 60px #c34c72;
+  opacity:0;
+  animation:hello 2s 5s forwards;
+}
+
+@keyframes hello{
+  to{opacity:1;letter-spacing:5px}
+}
+
+#skip{
+  position:absolute;
+  bottom:35px;
+  z-index:3;
+  color:#f6c4d2;
+  background:transparent;
+  border:1px solid #d88a9d;
+  border-radius:30px;
+  padding:12px 22px;
+  cursor:pointer;
+}
+
+#main{
+  display:none;
+  padding:25px 14px 50px;
+  animation:appear 2s ease;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
 .card{
-max-width:470px;width:100%;padding:28px 20px;
-background:rgba(255,255,255,.11);
-border:1px solid #ffffff40;border-radius:25px;
-box-shadow:0 15px 50px #0005
+  max-width:620px;
+  margin:auto;
+  padding:28px 20px;
+  border:1px solid #d99aab55;
+  border-radius:25px;
+  background:rgba(70,20,39,.72);
+  box-shadow:0 0 45px #a33b5a35;
 }
-.heart{font-size:55px;animation:pulse 1.5s infinite}
-@keyframes pulse{50%{transform:scale(1.15)}}
-h1,h2{color:#ffd2e3}
-h1{font-size:29px}
-h2{font-size:22px;margin-top:30px}
-.date{color:#ffc4dc;letter-spacing:3px}
-.poem{line-height:1.8;font-size:16px;margin:25px 0}
+
+h1{
+  color:#ffd2df;
+  font-size:30px;
+}
+
+h2{
+  color:#ffc0d0;
+  margin-top:35px;
+}
+
+.subtitle{
+  color:#dca5b5;
+  letter-spacing:3px;
+  font-size:12px;
+}
+
+.poem{
+  line-height:1.9;
+  font-size:16px;
+  margin:30px 0;
+  color:#ffe8ed;
+}
+
+.verse{
+  opacity:0;
+  transform:translateY(12px);
+  animation:verseIn 1.3s forwards;
+}
+
+.verse:nth-child(2){animation-delay:1s}
+.verse:nth-child(3){animation-delay:2s}
+.verse:nth-child(4){animation-delay:3s}
+.verse:nth-child(5){animation-delay:4s}
+.verse:nth-child(6){animation-delay:5s}
+.verse:nth-child(7){animation-delay:6s}
+.verse:nth-child(8){animation-delay:7s}
+
+@keyframes verseIn{
+  to{opacity:1;transform:translateY(0)}
+}
+
 button{
-border:0;border-radius:30px;padding:13px 20px;
-margin:7px;font-size:15px;font-weight:bold;cursor:pointer
+  border:0;
+  border-radius:30px;
+  padding:13px 20px;
+  margin:7px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
 }
-button:disabled{opacity:.6;cursor:wait}
-.yes{background:#ffb6d2;color:#541b3c}
-.no{background:white;color:#54304a}
+
+button:disabled{opacity:.6}
+
+.yes{
+  background:#e9a1b7;
+  color:#421626;
+}
+
+.no{
+  background:#fff0f3;
+  color:#542238;
+}
+
 .question{
-text-align:left;background:#ffffff13;
-padding:16px;margin:15px 0;border-radius:16px
+  text-align:left;
+  background:#ffffff0d;
+  border:1px solid #e6a8b522;
+  padding:16px;
+  margin:15px 0;
+  border-radius:16px;
 }
-.question p{font-size:16px;line-height:1.5}
+
+.question p{
+  font-size:16px;
+  line-height:1.5;
+}
+
 select,input,textarea{
-width:100%;padding:12px;border-radius:10px;
-border:1px solid #ffffff55;background:white;
-color:#40243a;font-size:14px;margin-top:8px
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #d99aab;
+  background:#fff6f8;
+  color:#45202d;
+  font-size:14px;
+  margin-top:8px;
 }
-textarea{min-height:75px;resize:vertical}
+
+textarea{min-height:75px}
+
 #message,#questionMessage{
-margin-top:20px;line-height:1.7;color:#ffe0eb
+  margin-top:20px;
+  line-height:1.7;
+  color:#ffd9e3;
 }
-footer{margin-top:25px;font-size:12px;color:#e9bfd3}
+
+footer{
+  margin-top:30px;
+  font-size:13px;
+  color:#dba7b6;
+}
+
+#falling{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:5;
+}
 </style>
 </head>
 
 <body>
+
+<!-- INTRODUCTION CINEMATIQUE -->
+<div id="intro">
+  <canvas id="petalCanvas"></canvas>
+  <div class="introText">Lilou</div>
+  <button id="skip" onclick="entrer()">Entrer dans notre histoire 🌸</button>
+</div>
+
+<canvas id="falling"></canvas>
+
+<!-- CONTENU PRINCIPAL -->
+<main id="main">
 <div class="card">
 
-<div class="heart">❤️</div>
-<h1>Joyeux anniversaire Lilou</h1>
-<div class="date">28 NOVEMBRE</div>
+<div style="font-size:38px">🌸</div>
+<h1>Pour toi, Lilou</h1>
+<div class="subtitle">UNE LETTRE QUI VIENT DU CŒUR</div>
 
 <div class="poem">
-Lilou,<br><br>
-Aujourd'hui, c'est ton jour,
-et je voudrais t'offrir plus que des mots.
-Je voudrais retrouver ton sourire,
-celui qui rend mes journées plus belles.<br><br>
 
-Je sais que je t'ai blessée en parlant à d'autres filles.
-Je ne vais pas chercher d'excuses ni faire comme si ce n'était rien.<br><br>
+<div class="verse">
+J'avais imaginé tellement de choses à tes côtés,<br>
+Des rêves un peu fous, des promesses à réaliser.<br>
+Je nous voyais plus tard, loin de tous nos problèmes,<br>
+Toi à mes côtés, avec nos enfants et nos « je t'aime ».
+</div><br>
 
-Je pensais peut-être bien faire, mais je comprends aujourd'hui que mes actes ont pu abîmer ta confiance.<br><br>
+<div class="verse">
+Je nous voyais dans un bolide, le toit grand ouvert,<br>
+À traverser les routes, cheveux au vent, sans regarder derrière.<br>
+Dans mes rêves, on roulait à 250 dans notre histoire,<br>
+Pas pour fuir la vie, mais pour profiter de chaque soir.
+</div><br>
 
-Je suis désolé. Je ne te demande pas d'oublier en un instant. Je veux surtout te montrer, par mes actes, que je peux faire mieux.<br><br>
+<div class="verse">
+Je nous imaginais une maison, des rires dans le couloir,<br>
+Des petits qui nous ressemblent et des photos pleines d'histoires.<br>
+Je voulais être celui qui te verrait vieillir,<br>
+Celui qui te ferait sourire même dans les jours difficiles.
+</div><br>
 
-Tu comptes énormément pour moi. Même quand les mots manquent, mes sentiments, eux, sont sincères.<br><br>
+<div class="verse">
+Mais aujourd'hui, tout ne coïncide plus comme avant,<br>
+Nos projets semblent s'éloigner doucement avec le temps.<br>
+J'ai fait des erreurs que je ne peux pas effacer,<br>
+Et je comprends que certains gestes puissent tout bouleverser.
+</div><br>
 
-Joyeux anniversaire, mon cœur. ❤️
+<div class="verse">
+Tu sais, le plus triste, ce n'est pas seulement de te voir distante,<br>
+C'est de repenser à notre avenir et de sentir qu'il me manque.<br>
+J'avais déjà imaginé nos lendemains sans même les vivre,<br>
+Et maintenant je me demande si je pourrai encore les construire.
+</div><br>
+
+<div class="verse">
+Je ne te demande pas de rester par pitié,<br>
+Ni de porter mes regrets pour me soulager.<br>
+Je voulais simplement que tu saches une chose, Lilou :<br>
+Dans le futur que j'imaginais, il n'y avait pas de place pour quelqu'un d'autre que nous.
+</div><br>
+
+<div class="verse">
+Et si demain nos chemins ne prennent plus la même direction,<br>
+Sache que j'avais sincèrement imaginé toute une vie à ton horizon.<br>
+Je ne peux pas promettre que je ne ferai jamais d'erreur,<br>
+Mais je peux apprendre à mieux aimer et à protéger ton cœur.
+</div><br>
+
+<div class="verse">
+<strong>
+Je ne regrette pas d'avoir rêvé aussi grand avec toi.<br>
+Je regrette seulement que mes erreurs aient pu abîmer ce rêve-là. ❤️‍🩹
+</strong>
+</div>
+
 </div>
 
 <p><strong>Tu me pardonnes ?</strong></p>
@@ -90,9 +287,10 @@ Pas encore
 
 <div id="message"></div>
 
-<hr style="border-color:#ffffff30;margin:30px 0">
+<hr style="border-color:#ffffff30;margin:35px 0">
 
 <h2>Notre petit monde à nous 💞</h2>
+
 <p>Quelques questions pour mieux connaître ton cœur. Réponds avec sincérité, il n'y a aucune mauvaise réponse. 🥹</p>
 
 <form id="questions">
@@ -220,95 +418,271 @@ Envoyer toutes mes réponses 💌
 Une flèche, mille émotions...<br>
 Pour toi, Lilou ❤️
 </footer>
+
 </div>
+</main>
 
 <script>
+/* ANIMATION DES PETALES QUI FORMENT LILOU */
+
+const canvas = document.getElementById("petalCanvas");
+const ctx = canvas.getContext("2d");
+
+let largeur, hauteur, particules = [];
+let animationActive = true;
+let debut = performance.now();
+
+function tailleCanvas(){
+  largeur = canvas.width = window.innerWidth * devicePixelRatio;
+  hauteur = canvas.height = window.innerHeight * devicePixelRatio;
+  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  largeur = window.innerWidth;
+  hauteur = window.innerHeight;
+}
+
+window.addEventListener("resize",tailleCanvas);
+tailleCanvas();
+
+function creerCibles(){
+  const tampon = document.createElement("canvas");
+  const t = tampon.getContext("2d");
+
+  tampon.width = largeur;
+  tampon.height = hauteur;
+
+  const taille = Math.min(largeur * 0.19,105);
+
+  t.fillStyle = "white";
+  t.textAlign = "center";
+  t.textBaseline = "middle";
+  t.font = `italic bold ${taille}px Georgia`;
+  t.fillText("Lilou",largeur/2,hauteur/2);
+
+  const pixels = t.getImageData(0,0,largeur,hauteur).data;
+  const points = [];
+
+  for(let y=0;y<hauteur;y+=5){
+    for(let x=0;x<largeur;x+=5){
+      if(pixels[(y*largeur+x)*4+3]>100){
+        points.push({x,y});
+      }
+    }
+  }
+
+  return points;
+}
+
+let cibles = creerCibles();
+
+function nouveauPetale(cible){
+  return {
+    x:Math.random()*largeur,
+    y:Math.random()*hauteur,
+    cibleX:cible ? cible.x : Math.random()*largeur,
+    cibleY:cible ? cible.y : Math.random()*hauteur,
+    taille:3+Math.random()*5,
+    rotation:Math.random()*6,
+    vitesse:0.01+Math.random()*0.025,
+    phase:Math.random()*6
+  };
+}
+
+function initialiser(){
+  cibles = creerCibles();
+  particules = [];
+
+  for(let i=0;i<Math.min(cibles.length,1500);i++){
+    particules.push(nouveauPetale(cibles[i]));
+  }
+}
+
+initialiser();
+
+function dessinerPetale(p){
+  ctx.save();
+  ctx.translate(p.x,p.y);
+  ctx.rotate(p.rotation);
+  ctx.fillStyle = Math.random()>.5 ? "#f5a3bc" : "#ffd0dc";
+  ctx.beginPath();
+  ctx.ellipse(0,0,p.taille,p.taille*0.55,0,0,Math.PI*2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function animer(temps){
+  if(!animationActive)return;
+
+  ctx.clearRect(0,0,largeur,hauteur);
+
+  const progression = Math.min((temps-debut)/4500,1);
+
+  particules.forEach(p=>{
+    p.x += (p.cibleX-p.x)*p.vitesse;
+    p.y += (p.cibleY-p.y)*p.vitesse;
+    p.rotation += 0.01;
+
+    if(progression<1){
+      dessinerPetale(p);
+    }else{
+      dessinerPetale(p);
+    }
+  });
+
+  requestAnimationFrame(animer);
+}
+
+requestAnimationFrame(animer);
+
+function entrer(){
+  animationActive = false;
+  document.getElementById("intro").style.opacity="0";
+
+  setTimeout(()=>{
+    document.getElementById("intro").style.display="none";
+    document.getElementById("main").style.display="block";
+    document.body.style.overflowY="auto";
+    demarrerChute();
+  },1600);
+}
+
+setTimeout(entrer,10500);
+
+
+/* PETALES QUI TOMBENT AUTOUR DU POEME */
+
+const chute = document.getElementById("falling");
+const chuteCtx = chute.getContext("2d");
+let fleurs = [];
+
+function tailleChute(){
+  chute.width = window.innerWidth*devicePixelRatio;
+  chute.height = window.innerHeight*devicePixelRatio;
+  chuteCtx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+
+tailleChute();
+window.addEventListener("resize",tailleChute);
+
+function demarrerChute(){
+  for(let i=0;i<35;i++){
+    fleurs.push({
+      x:Math.random()*innerWidth,
+      y:Math.random()*innerHeight,
+      taille:4+Math.random()*7,
+      vitesse:0.5+Math.random()*1.3,
+      vent:Math.random()*0.7-0.35,
+      rotation:Math.random()*6
+    });
+  }
+
+  requestAnimationFrame(animerChute);
+}
+
+function animerChute(){
+  chuteCtx.clearRect(0,0,innerWidth,innerHeight);
+
+  fleurs.forEach(p=>{
+    p.y+=p.vitesse;
+    p.x+=p.vent+Math.sin(p.y/35)*0.4;
+    p.rotation+=0.012;
+
+    if(p.y>innerHeight+20){
+      p.y=-20;
+      p.x=Math.random()*innerWidth;
+    }
+
+    chuteCtx.save();
+    chuteCtx.translate(p.x,p.y);
+    chuteCtx.rotate(p.rotation);
+    chuteCtx.fillStyle="#f2a4b9";
+    chuteCtx.beginPath();
+    chuteCtx.ellipse(0,0,p.taille,p.taille*.55,0,0,Math.PI*2);
+    chuteCtx.fill();
+    chuteCtx.restore();
+  });
+
+  requestAnimationFrame(animerChute);
+}
+
+
+/* ENVOI DES EMAILS */
+
 const adresseMail = "ntongabeaudouin@gmail.com";
 
-async function envoyerMail(sujet, contenu) {
+async function envoyerMail(sujet,contenu){
   const donnees = new FormData();
-  donnees.append("_subject", sujet);
-  donnees.append("message", contenu);
-  donnees.append("_captcha", "false");
+  donnees.append("_subject",sujet);
+  donnees.append("message",contenu);
+  donnees.append("_captcha","false");
 
   const resultat = await fetch(
-    "https://formsubmit.co/ajax/" + adresseMail,
+    "https://formsubmit.co/ajax/"+adresseMail,
     {
-      method: "POST",
-      body: donnees,
-      headers: {"Accept":"application/json"}
+      method:"POST",
+      body:donnees,
+      headers:{"Accept":"application/json"}
     }
   );
 
-  if (!resultat.ok) {
-    throw new Error("Échec de l'envoi");
-  }
+  if(!resultat.ok)throw new Error("Échec de l'envoi");
 
   return resultat.json();
 }
 
-async function envoyerPardon(reponse) {
+async function envoyerPardon(reponse){
   const message = document.getElementById("message");
-  message.textContent = "Envoi de ta réponse... 💌";
+  message.textContent="Envoi de ta réponse... 💌";
 
-  try {
+  try{
     await envoyerMail(
       "Réponse de Lilou ❤️",
-      "Lilou a répondu : " + reponse
+      "Lilou a répondu : "+reponse
     );
 
-    message.textContent =
-      "Ta réponse a bien été envoyée. ❤️";
-  } catch (e) {
-    message.textContent =
-      "L'envoi a échoué. Tu peux réessayer.";
+    message.textContent="Ta réponse a bien été envoyée. ❤️";
+  }catch(e){
+    message.textContent="L'envoi a échoué. Tu peux réessayer.";
   }
 }
 
-document.getElementById("questions").addEventListener("submit", async function(e) {
+document.getElementById("questions").addEventListener("submit",async function(e){
   e.preventDefault();
 
-  const formulaire = this;
-  const bouton = document.getElementById("submitBtn");
-  const message = document.getElementById("questionMessage");
+  const formulaire=this;
+  const bouton=document.getElementById("submitBtn");
+  const message=document.getElementById("questionMessage");
 
-  bouton.disabled = true;
-  bouton.textContent = "Envoi en cours... 💌";
-  message.textContent = "Préparation de tes réponses...";
+  bouton.disabled=true;
+  bouton.textContent="Envoi en cours... 💌";
+  message.textContent="Préparation de tes réponses...";
 
-  const donnees = new FormData(formulaire);
-  let contenu = "QUESTIONNAIRE DE LILOU ❤️\n";
-  contenu += "Voici toutes ses réponses :\n\n";
+  const donnees=new FormData(formulaire);
+  let contenu="QUESTIONNAIRE DE LILOU ❤️\n";
+  contenu+="Voici toutes ses réponses :\n\n";
 
-  for (let i = 1; i <= 12; i++) {
-    const reponse = donnees.get("Question " + i);
-    contenu += "Question " + i + " : ";
-    contenu += reponse && reponse.trim()
+  for(let i=1;i<=12;i++){
+    const reponse=donnees.get("Question "+i);
+    contenu+="Question "+i+" : ";
+    contenu+=reponse && reponse.trim()
       ? reponse.trim()
       : "Sans réponse";
-    contenu += "\n\n";
+    contenu+="\n\n";
   }
 
-  try {
-    await envoyerMail(
-      "Les 12 réponses de Lilou 💞",
-      contenu
-    );
+  try{
+    await envoyerMail("Les 12 réponses de Lilou 💞",contenu);
 
-    message.textContent =
-      "Toutes tes réponses ont été envoyées. Merci pour ce joli moment ! ❤️";
+    message.textContent="Toutes tes réponses ont été envoyées. Merci pour ce joli moment ! ❤️";
+    bouton.textContent="Réponses envoyées 💗";
 
-    bouton.textContent = "Réponses envoyées 💗";
-
-  } catch (e) {
-    message.textContent =
-      "L'envoi n'a pas fonctionné. Vérifie ta connexion et réessaie.";
-
-    bouton.disabled = false;
-    bouton.textContent = "Réessayer 💌";
+  }catch(e){
+    message.textContent="L'envoi n'a pas fonctionné. Vérifie ta connexion et réessaie.";
+    bouton.disabled=false;
+    bouton.textContent="Réessayer 💌";
   }
 });
 </script>
 
 </body>
-</html>
+  </html>
+
